@@ -13,7 +13,7 @@
 
 `accessibility` &nbsp; `braille` &nbsp; `3d-printing` &nbsp; `assistive-technology` &nbsp; `offline-friendly` &nbsp; `no-tracking`
 
-[How it works](#how-it-works) · [Run it](#run-it) · [Printing](#printing) · [Share a panel](#share-a-panel) · [What is not proven yet](#what-is-not-proven-yet)
+**[Open Feelplate](https://hunterrholderfield.github.io/feelplate/)** · [How it works](#how-it-works) · [Run it](#run-it) · [Printing](#printing) · [Share a panel](#share-a-panel) · [What is not proven yet](#what-is-not-proven-yet)
 
 <img src="docs/demo.gif" width="800" alt="A photo of a microwave panel being straightened, its buttons marked, and the finished overlay shown in 3D with raised orange rims and braille">
 
@@ -39,7 +39,7 @@ No photo? Type the sizes in instead. The whole page can be worked from the keybo
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 20 or later, only to serve the files. There is nothing to install.
+Use it at **[hunterrholderfield.github.io/feelplate](https://hunterrholderfield.github.io/feelplate/)**, or run your own copy. You need [Node.js](https://nodejs.org) 20 or later, only to serve the files. There is nothing to install.
 
 ```sh
 git clone https://github.com/hunterrholderfield/feelplate
@@ -49,7 +49,7 @@ npm start
 
 Then open <http://localhost:8080>.
 
-To put your own copy online for free, fork this repository, open **Settings → Pages** and set the source to **GitHub Actions**. The included workflow does the rest. Any other static host works too.
+To put your own copy online for free, fork this repository, open **Settings → Pages** and publish the `main` branch from `/ (root)`. Any other static host works too.
 
 ## Printing
 

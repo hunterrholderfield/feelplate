@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  public:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
