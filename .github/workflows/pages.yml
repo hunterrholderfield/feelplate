@@ -2,6 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
+  public:
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,6 +12,7 @@ concurrency:
   group: pages
 jobs:
   deploy:
+    if: ${{ !github.event.repository.private }} # GitHub Pages is free for public repositories
     runs-on: ubuntu-latest
     environment:
       name: github-pages
