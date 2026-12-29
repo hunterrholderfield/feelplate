@@ -1,0 +1,14 @@
+[
+  {
+    "file": "example-microwave.json",
+    "name": "Example microwave",
+    "width": 110,
+    "height": 236
+  },
+  {
+    "file": "example-washer.json",
+    "name": "Example washing machine",
+    "width": 300,
+    "height": 80
+  }
+]

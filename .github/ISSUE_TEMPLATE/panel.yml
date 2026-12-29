@@ -1,0 +1,36 @@
+name: Share a panel
+description: Add an appliance to the list of panels that are ready to print.
+title: "Panel: "
+labels: [panel]
+body:
+  - type: input
+    id: appliance
+    attributes:
+      label: Maker and model number
+      description: The model number is usually on a sticker by the door or on the back.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Panel file
+      description: Open the file you saved from Feelplate in a text editor and paste all of it here.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: How far have you tested it?
+      options:
+        - Paper test fits
+        - 3D printed and it fits
+        - 3D printed and in use
+        - Not tested
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything the next person should know?
+      description: Filament, print settings, buttons that are hard to press, and so on.

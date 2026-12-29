@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feelplate: make a flat touch panel you can feel</title>
+<meta name="description" content="Free, open source. Turn a photo of a microwave, washer or cooker panel into a raised braille overlay to 3D print. Nothing leaves your computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="brand" id="home" type="button"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="7" cy="5" r="3.4"/><circle cx="19" cy="5" r="3.4"/><circle cx="7" cy="13" r="3.4"/><circle cx="7" cy="21" r="1.2"/><circle cx="19" cy="13" r="1.2"/><circle cx="19" cy="21" r="1.2"/></svg>Feelplate</button>
+  <nav id="steps" aria-label="Steps" hidden>
+    <button type="button" data-step="photo">Straighten</button>
+    <button type="button" data-step="mark">Mark buttons</button>
+    <button type="button" data-step="make">Print</button>
+  </nav>
+  <a class="source" href="https://github.com/hunterrholderfield/feelplate">Source code</a>
+</header>
+<p id="status" role="status"></p>
+<p id="alerts" class="hide" role="status"></p>
+<main id="main" tabindex="-1">
+
+<section id="start" class="view">
+  <div class="pitch">
+    <h1 tabindex="-1">Make a flat touch panel you can feel</h1>
+    <p class="lead">Microwaves and washing machines keep losing their knobs. If you can't see the panel, smooth glass tells you nothing. Feelplate turns a photo of the panel into a raised braille overlay you can 3D print and stick on.</p>
+    <div class="actions">
+      <label class="button main" for="photo-file">Use a photo of a panel</label>
+      <input id="photo-file" class="hide" type="file" accept="image/*">
+      <button type="button" id="try">Try the example microwave</button>
+    </div>
+    <p id="resume" class="actions" hidden></p>
+    <p class="small">Free and open source. No account, and your photo never leaves this computer.</p>
+  </div>
+  <figure class="stage"><canvas id="hero" tabindex="0" role="img" aria-label="3D model of a microwave overlay: a pale sheet with raised orange rims around each button and braille labels above them"></canvas><figcaption>Orange is what your fingers find.</figcaption></figure>
+  <div class="more">
+    <div>
+      <h2>Example panels</h2>
+      <p>Made up to show how it works. They won't fit a real appliance.</p>
+      <ul id="library" class="plain"></ul>
+      <p class="small"><a href="https://github.com/hunterrholderfield/feelplate/blob/main/CONTRIBUTING.md">Share a real panel you have made</a></p>
+    </div>
+    <div>
+      <h2>Work without a photo</h2>
+      <p>Type in sizes from a ruler. Everything works from the keyboard and with a screen reader.</p>
+      <p><button type="button" id="blank">Start with an empty panel</button></p>
+      <p><label class="button" for="panel-file">Open a saved panel</label><input id="panel-file" class="hide" type="file" accept=".json,application/json"></p>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul>
+        <li>A ruler or tape measure</li>
+        <li>A 3D printer, or a library, makerspace or print service that has one</li>
+        <li>Removable double-sided tape</li>
+      </ul>
+      <p class="small">No printer? The paper version works as a template for stick-on bump dots.</p>
+    </div>
+  </div>
+</section>
+
+<section id="photo" class="view tool" hidden>
+  <div class="work"><svg id="photo-canvas" role="group" aria-label="Your photo, with a handle for each corner of the panel"></svg></div>
+  <div class="side">
+    <h1 tabindex="-1">Straighten the photo</h1>
+    <p>Drag the four orange handles onto the corners of the area you want to cover. Then measure that same area with a ruler.</p>
+    <div class="pair">
+      <label>Width, mm<input id="photo-width" type="number" min="10" max="2000" step="0.5" inputmode="decimal"></label>
+      <label>Height, mm<input id="photo-height" type="number" min="10" max="2000" step="0.5" inputmode="decimal"></label>
+    </div>
+    <p class="small">These two numbers set the size of the whole print, so measure twice. An inch is 25.4 mm.</p>
+    <p id="photo-error" class="error" role="alert"></p>
+    <button type="button" class="main" id="photo-next">Mark the buttons</button>
+    <details><summary>Taking a good photo</summary><p>Stand a metre or two back and zoom in, which keeps straight edges straight. Point the camera straight at the panel. Turn off the flash and tilt away from reflections.</p></details>
+  </div>
+</section>
+
+<section id="mark" class="view tool" hidden>
+  <div class="work">
+    <div class="bar" role="toolbar" aria-label="Edit">
+      <button type="button" id="add-button">Add button</button>
+      <button type="button" id="add-screen">Add display</button>
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="redo">Redo</button>
+    </div>
+    <svg id="mark-canvas" role="group" aria-label="The panel. Tab to a button, use the arrow keys to move it, Shift and arrow keys to resize it."></svg>
+  </div>
+  <div class="side">
+    <h1 tabindex="-1">Mark the buttons</h1>
+    <p id="mark-help"><span class="mouse">Drag a box around each button.</span><span class="touch">Press Add button, then drag it into place and pull its corners.</span></p>
+    <p><b>Anything you don't mark gets covered</b>, including Stop buttons, clocks and lights.</p>
+    <form id="item" hidden>
+      <label>Name<input id="f-name" type="text" maxlength="80" autocomplete="off"></label>
+      <fieldset class="segments"><legend>This is a</legend>
+        <label><input type="radio" name="type" value="button">Button</label><label><input type="radio" name="type" value="screen">Display</label>
+      </fieldset>
+      <fieldset class="segments"><legend>Shape</legend>
+        <label><input type="radio" name="shape" value="rect">Rectangle</label><label><input type="radio" name="shape" value="round">Round</label>
+      </fieldset>
+      <div class="four">
+        <label>Left<input id="f-x" type="number" step="0.5"></label><label>Top<input id="f-y" type="number" step="0.5"></label>
+        <label>Width<input id="f-w" type="number" step="0.5" min="2"></label><label>Height<input id="f-h" type="number" step="0.5" min="2"></label>
+      </div>
+      <p class="small">Sizes are in millimetres from the top left corner.</p>
+      <div class="only-button">
+        <div class="pair">
+          <label>Braille label<input id="f-braille" type="text" maxlength="20" autocomplete="off" aria-describedby="f-braille-note"></label>
+          <label>Where<select id="f-place"><option value="auto">Best place</option><option value="above">Above</option><option value="below">Below</option><option value="right">Right</option><option value="left">Left</option><option value="inside">On part of the button</option><option value="none">No braille</option></select></label>
+        </div>
+        <p class="small" id="f-braille-note"></p>
+        <label class="tick"><input id="f-homing" type="checkbox">Make it stand out, like the bump on a 5 key</label>
+      </div>
+      <div class="actions"><button type="button" id="copy">Copy</button><button type="button" id="remove">Delete</button></div>
+      <details class="only-button" id="grid"><summary>Repeat in a grid</summary>
+        <p class="small">Good for a number pad: mark the 1 key, name it 1, then repeat it. A step is the distance from one button's edge to the same edge of the next.</p>
+        <div class="four">
+          <label>Columns<input id="g-cols" type="number" min="1" max="12" value="3"></label><label>Rows<input id="g-rows" type="number" min="1" max="12" value="4"></label>
+          <label>Step across<input id="g-dx" type="number" step="0.5"></label><label>Step down<input id="g-dy" type="number" step="0.5"></label>
+        </div>
+        <label class="tick"><input id="g-keypad" type="checkbox" >Number them like a keypad: 1 to 9, then 0</label>
+        <p id="g-error" class="error" role="alert"></p>
+        <button type="button" id="g-go">Repeat</button>
+      </details>
+    </form>
+    <h2 id="list-title">On this panel</h2>
+    <ul id="list" class="plain"></ul>
+    <h2>Panel</h2>
+    <div class="pair"><label>Width, mm<input id="p-width" type="number" min="10" max="2000" step="0.5"></label><label>Height, mm<input id="p-height" type="number" min="10" max="2000" step="0.5"></label></div>
+    <div class="problems" data-problems></div>
+    <button type="button" class="main" id="mark-next">See it in 3D</button>
+  </div>
+</section>
+
+<section id="make" class="view tool" hidden>
+  <div class="work stage"><p id="stale" hidden>Fix the problems listed to see the overlay in 3D.</p><canvas id="model" tabindex="0" role="img" aria-label="3D model of your overlay. Arrow keys turn it."></canvas></div>
+  <div class="side">
+    <h1 tabindex="-1">Print it</h1>
+    <div class="problems" data-problems></div>
+    <fieldset class="choices"><legend>How will the buttons be pressed?</legend>
+      <label><input type="radio" name="style" value="window"><span><b>Through openings</b>A raised rim guides a finger to the panel itself. Works on any flat panel that stays cool, in any filament.</span></label>
+      <label><input type="radio" name="style" value="cap"><span><b>By pressing raised caps</b>Only for soft-touch panels that give a little, and only in flexible TPU filament.</span></label>
+    </fieldset>
+    <p class="small">Not sure? Press a button with a pencil eraser. If nothing happens, choose openings.</p>
+    <ol class="recipe">
+      <li><h2>Test the fit on paper</h2>
+        <p>Print this first at 100% scale and hold it against the panel. It costs nothing and catches wrong measurements.</p>
+        <div class="actions"><button type="button" id="print">Print the paper test</button><label class="inline">Paper<select id="paper"><option value="letter">Letter</option><option value="a4">A4</option></select></label></div></li>
+      <li><h2>3D print the overlay</h2>
+        <p class="warn">Only for surfaces that stay cool. Keep it off hobs, oven doors, vents and anything else that gets hot. Common PLA plastic softens at around 60&nbsp;°C.</p>
+        <p>Check that every button you need has an opening or a cap. The rest of the panel will be covered.</p>
+        <div id="pieces" class="actions"></div>
+        <p class="small" id="piece-note"></p>
+        <details><summary>Printer and size settings</summary>
+          <div class="four">
+            <label>Bed width<input data-option="bedWidth" type="number" min="80" max="1000" step="1"></label><label>Bed depth<input data-option="bedDepth" type="number" min="80" max="1000" step="1"></label>
+            <label>Sheet<input data-option="thickness" type="number" min="0.4" max="3" step="0.1"></label><label>Rim or cap<input data-option="rimHeight" type="number" min="0.4" max="4" step="0.1"></label>
+            <label>Braille dots<input data-option="dotHeight" type="number" min="0.4" max="1" step="0.05"></label>
+          </div>
+          <p class="small">All in millimetres. The last three are heights. In your slicer, use 0.15 mm layers or finer, a 0.4 mm nozzle or smaller, and no supports.</p></details></li>
+      <li><h2>Stick it on</h2><p>Clean the panel and use small pieces of removable double-sided tape. The slanted corner goes at the top right.</p>
+        </li>
+    </ol>
+    <h2>Guide to the overlay</h2>
+    <p class="small">Written to be read by a screen reader or out loud.</p>
+    <textarea id="guide" readonly rows="9" aria-label="Guide to the overlay"></textarea>
+    <div class="actions"><button type="button" id="copy-guide">Copy the guide</button></div>
+    <h2>Save and share</h2>
+    <label>Title<input id="p-title" type="text" maxlength="80" placeholder="Kitchen microwave"></label>
+    <div class="pair"><label>Maker<input id="p-maker" type="text" maxlength="80"></label><label>Model number<input id="p-model" type="text" maxlength="80"></label></div>
+    <label>Notes<textarea id="p-notes" rows="2" maxlength="2000"></textarea></label>
+    <div class="actions"><button type="button" id="save">Save the panel file</button><button type="button" id="save-svg">Save for a cutter (SVG)</button></div>
+    <p class="small">The panel file holds sizes and names, not your photo. If it fits well, <a href="https://github.com/hunterrholderfield/feelplate/issues/new?template=panel.yml">share it</a> and the next person with this appliance can skip straight to printing.</p>
+  </div>
+</section>
+</main>
+<div id="paper-pages" aria-hidden="true"></div>
+<noscript><p>Feelplate needs JavaScript to draw and build the overlay.</p></noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

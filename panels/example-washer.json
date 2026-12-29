@@ -1,0 +1,141 @@
+{
+  "format": "feelplate-panel",
+  "version": 1,
+  "title": "Example washing machine",
+  "maker": "Example",
+  "model": "Washer",
+  "notes": "A made-up panel, wider than most printer beds, to show how a long overlay is cut into pieces.",
+  "width": 300,
+  "height": 80,
+  "options": {
+    "style": "window",
+    "thickness": 0.8,
+    "rimHeight": 1.2,
+    "dotHeight": 0.7,
+    "bedWidth": 220,
+    "bedDepth": 220
+  },
+  "buttons": [
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 10,
+      "y": 30,
+      "w": 22,
+      "h": 22,
+      "name": "Power",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "screen",
+      "shape": "rect",
+      "x": 46,
+      "y": 22,
+      "w": 52,
+      "h": 38,
+      "name": "Time left display",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 114,
+      "y": 16,
+      "w": 20,
+      "h": 14,
+      "name": "Cottons",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 142,
+      "y": 16,
+      "w": 20,
+      "h": 14,
+      "name": "Quick wash",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 170,
+      "y": 16,
+      "w": 20,
+      "h": 14,
+      "name": "Delicates",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 198,
+      "y": 16,
+      "w": 20,
+      "h": 14,
+      "name": "Wool",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 114,
+      "y": 48,
+      "w": 20,
+      "h": 14,
+      "name": "Temperature",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 142,
+      "y": 48,
+      "w": 20,
+      "h": 14,
+      "name": "Spin speed",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 170,
+      "y": 48,
+      "w": 20,
+      "h": 14,
+      "name": "Extra rinse",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 198,
+      "y": 48,
+      "w": 20,
+      "h": 14,
+      "name": "Delay",
+      "place": "below",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 246,
+      "y": 24,
+      "w": 34,
+      "h": 34,
+      "name": "Start and pause",
+      "place": "below",
+      "homing": true
+    }
+  ]
+}

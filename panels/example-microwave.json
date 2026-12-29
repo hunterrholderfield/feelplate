@@ -1,0 +1,251 @@
+{
+  "format": "feelplate-panel",
+  "version": 1,
+  "title": "Example microwave",
+  "maker": "Example",
+  "model": "Microwave",
+  "notes": "A made-up panel to try things out with. It does not match a real appliance.",
+  "width": 110,
+  "height": 236,
+  "options": {
+    "style": "window",
+    "thickness": 0.8,
+    "rimHeight": 1.2,
+    "dotHeight": 0.7,
+    "bedWidth": 220,
+    "bedDepth": 220
+  },
+  "buttons": [
+    {
+      "type": "screen",
+      "shape": "rect",
+      "x": 15,
+      "y": 14,
+      "w": 80,
+      "h": 24,
+      "name": "Clock display",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 8,
+      "y": 52,
+      "w": 28,
+      "h": 12,
+      "name": "Popcorn",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 41,
+      "y": 52,
+      "w": 28,
+      "h": 12,
+      "name": "Potato",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 74,
+      "y": 52,
+      "w": 28,
+      "h": 12,
+      "name": "Pizza",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 8,
+      "y": 76,
+      "w": 28,
+      "h": 12,
+      "name": "Defrost",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 41,
+      "y": 76,
+      "w": 28,
+      "h": 12,
+      "name": "Reheat",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 74,
+      "y": 76,
+      "w": 28,
+      "h": 12,
+      "name": "Beverage",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 14,
+      "y": 96,
+      "w": 18,
+      "h": 16,
+      "name": "1",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 46,
+      "y": 96,
+      "w": 18,
+      "h": 16,
+      "name": "2",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 78,
+      "y": 96,
+      "w": 18,
+      "h": 16,
+      "name": "3",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 14,
+      "y": 118,
+      "w": 18,
+      "h": 16,
+      "name": "4",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 46,
+      "y": 118,
+      "w": 18,
+      "h": 16,
+      "name": "5",
+      "place": "auto",
+      "homing": true
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 78,
+      "y": 118,
+      "w": 18,
+      "h": 16,
+      "name": "6",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 14,
+      "y": 140,
+      "w": 18,
+      "h": 16,
+      "name": "7",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 46,
+      "y": 140,
+      "w": 18,
+      "h": 16,
+      "name": "8",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 78,
+      "y": 140,
+      "w": 18,
+      "h": 16,
+      "name": "9",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 10,
+      "y": 164,
+      "w": 24,
+      "h": 12,
+      "name": "Power level",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "round",
+      "x": 46,
+      "y": 162,
+      "w": 18,
+      "h": 16,
+      "name": "0",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 76,
+      "y": 164,
+      "w": 24,
+      "h": 12,
+      "name": "Timer",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 10,
+      "y": 200,
+      "w": 40,
+      "h": 20,
+      "name": "Stop",
+      "place": "auto",
+      "homing": false
+    },
+    {
+      "type": "button",
+      "shape": "rect",
+      "x": 60,
+      "y": 200,
+      "w": 40,
+      "h": 20,
+      "name": "Start",
+      "place": "auto",
+      "homing": false
+    }
+  ]
+}

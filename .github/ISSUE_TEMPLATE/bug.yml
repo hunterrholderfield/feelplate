@@ -1,0 +1,19 @@
+name: Something is wrong
+description: Report a problem with the page, the braille or the printed overlay.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Panel file, if there is one
+      description: Paste the file you saved from Feelplate. It holds sizes and names, not your photo.
+      render: json
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, screen reader or printer, whichever matters here
